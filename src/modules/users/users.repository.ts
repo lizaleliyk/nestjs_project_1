@@ -29,6 +29,11 @@ class UserRepository {
     return this.repository.findOneBy({ id });
   }
 
+  //Проверяет существует ли пользователь под нужным email
+  async checkIsEmailExists(email: string): Promise<boolean>{
+  return this.repository.existsBy({email});
+  }
+
   // Удалить user по id
   async deleteById(id: number): Promise<void> {
     await this.repository.delete(id);
